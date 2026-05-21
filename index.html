@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SIEI Ensamblaje | Ensamblaje, instalaciones y mejoras del hogar en Puerto Rico</title>
+  <meta name="description" content="Servicios profesionales de ensamblaje de muebles, mejoras del hogar, instalaciones, gypsum board, fascias y pisos en vinil en todo Puerto Rico. Cotizaciones según medidas y proyecto."/>
+  <meta property="og:title" content="SIEI Ensamblaje | Ensamblaje e instalaciones en Puerto Rico"/>
+  <meta property="og:description" content="Soluciones confiables en ensamblaje, instalaciones y mejoras del hogar en todo Puerto Rico. Basados en Barranquitas."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://sieiensamblaje.com"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://sieiensamblaje.com"/>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <!-- Icons (FontAwesome free CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     POPUP
+════════════════════════════════════════════ -->
+<div id="popup-overlay">
+  <div class="popup-card">
+    <button class="popup-close" id="popup-close" aria-label="Cerrar">✕</button>
+    <div class="popup-icon">🏠</div>
+    <h2 data-i18n="popupTitle">¿Necesitas un servicio para tu hogar o negocio?</h2>
+    <p data-i18n="popupSub">Solicita una cotización y nuestro equipo te responderá dentro de 24 horas laborables.</p>
+    <div class="popup-actions">
+      <a href="#quote" class="btn btn-primary" id="popup-quote-btn" data-i18n="popupQuote">
+        <i class="fa-solid fa-file-lines"></i> Solicitar cotización
+      </a>
+      <button class="btn btn-outline" id="popup-skip-btn" data-i18n="popupSkip">
+        Continuar navegando
+      </button>
+    </div>
+    <div class="popup-footer">
+      <span data-i18n="popupMode">Modo de pantalla:</span>
+      <label class="theme-toggle-small">
+        <i class="fa-solid fa-moon" id="popup-theme-icon"></i>
+        <input type="checkbox" id="popup-theme-toggle" style="display:none"/>
+        <span id="popup-theme-label" data-i18n="darkMode">Oscuro</span>
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MENU OVERLAY
+════════════════════════════════════════════ -->
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<!-- ═══════════════════════════════════════════
+     SIDE MENU
+════════════════════════════════════════════ -->
+<aside id="side-menu">
+  <nav class="side-menu-nav">
+    <a href="#hero" data-menu-close>
+      <span class="menu-icon"><i class="fa-solid fa-house"></i></span>
+      <span data-i18n="menuHome">Inicio</span>
+    </a>
+    <a href="#services" data-menu-close>
+      <span class="menu-icon"><i class="fa-solid fa-toolbox"></i></span>
+      <span data-i18n="menuServices">Servicios</span>
+    </a>
+    <a href="#quote" data-menu-close>
+      <span class="menu-icon"><i class="fa-solid fa-file-lines"></i></span>
+      <span data-i18n="menuQuote">Solicitar cotización</span>
+    </a>
+    <a href="#about" data-menu-close>
+      <span class="menu-icon"><i class="fa-solid fa-users"></i></span>
+      <span data-i18n="menuAbout">Sobre nosotros</span>
+    </a>
+    <a href="#map-section" data-menu-close>
+      <span class="menu-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+      <span data-i18n="menuMap">Mapa</span>
+    </a>
+    <a href="#testimonials" data-menu-close>
+      <span class="menu-icon"><i class="fa-solid fa-star"></i></span>
+      <span data-i18n="menuTestimonials">Testimonios</span>
+    </a>
+    <a href="#faq" data-menu-close>
+      <span class="menu-icon"><i class="fa-solid fa-circle-question"></i></span>
+      <span data-i18n="menuFaq">Preguntas frecuentes</span>
+    </a>
+    <a href="#contact" data-menu-close>
+      <span class="menu-icon"><i class="fa-solid fa-envelope"></i></span>
+      <span data-i18n="menuContact">Contacto</span>
+    </a>
+    <div class="menu-divider"></div>
+    <a href="admin.html">
+      <span class="menu-icon"><i class="fa-solid fa-gauge"></i></span>
+      <span data-i18n="menuAdmin">Panel administrador</span>
+    </a>
+    <div class="menu-divider"></div>
+    <a href="#" id="menu-lang-toggle" data-menu-close>
+      <span class="menu-icon">🌐</span>
+      <span id="menu-lang-label" data-i18n="menuLang">Cambiar a English</span>
+    </a>
+    <a href="#" id="menu-theme-toggle" data-menu-close>
+      <span class="menu-icon" id="menu-theme-icon">🌙</span>
+      <span id="menu-theme-label" data-i18n="menuTheme">Cambiar a modo claro</span>
+    </a>
+  </nav>
+</aside>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<header id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-img">
+          <img src="galeria/logosiei-sinfondo.png" alt="Logo SIEI Ensamblaje" onerror="this.style.display='none';this.parentNode.textContent='SI'"/>
+        </div>
+        <div>
+          <div class="nav-logo-text">SIEI Ensamblaje</div>
+          <div class="nav-logo-sub">Barranquitas, Puerto Rico</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button class="theme-btn" id="nav-theme-btn" title="Cambiar tema" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon" id="nav-theme-icon"></i>
+        </button>
+        <button class="lang-btn" id="nav-lang-btn" aria-label="Toggle language">ES</button>
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-logo-wrap">
+      <img src="galeria/logosiei.jpeg" alt="Logo SIEI Ensamblaje" onerror="this.style.display='none';this.parentNode.innerHTML='<span class=\'hero-logo-fallback\'>SI</span>'"/>
+    </div>
+    <div class="hero-badge">
+      <i class="fa-solid fa-location-dot"></i>
+      <span data-i18n="heroBadge">Barranquitas, Puerto Rico · Toda la isla</span>
+    </div>
+    <h1 class="hero-title" data-i18n="heroTitle">
+      <span class="text-brand">Construimos</span>, instalamos y<br/>
+      <span class="text-brand">transformamos</span> espacios<br/>
+      en <span class="text-soft">todo Puerto Rico</span>
+    </h1>
+    <p class="hero-sub" data-i18n="heroSub">
+      En SIEI Ensamblaje ofrecemos soluciones profesionales en ensamblaje, instalaciones y mejoras del hogar, con atención personalizada y servicio en toda la isla.
+    </p>
+    <div class="hero-ctas">
+      <a href="#quote" class="btn btn-primary">
+        <i class="fa-solid fa-file-lines"></i>
+        <span data-i18n="heroCtaQuote">Solicitar cotización</span>
+      </a>
+      <a href="#" class="btn btn-whatsapp" id="hero-wa-btn">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span data-i18n="heroCtaWa">Contactar por WhatsApp</span>
+      </a>
+    </div>
+    <div class="hero-social">
+      <span data-i18n="followUs">Síguenos:</span>
+      <a href="https://www.instagram.com/sieiensamblaje?igsh=dTBuamN6N2lkamFq" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com/share/1bLvMNenAQ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+        <i class="fa-brands fa-facebook"></i>
+      </a>
+      <a href="#" class="social-link" id="hero-wa-social" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     STATS
+════════════════════════════════════════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-number" data-target="78">0</div>
+        <div class="stat-label" data-i18n="stat1">Pueblos con servicio</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:.1s">
+        <div class="stat-number" data-target="8">0</div>
+        <div class="stat-label" data-i18n="stat2">Tipos de servicio</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:.2s">
+        <div class="stat-number" data-suffix="+">24</div>
+        <div class="stat-label" data-i18n="stat3">Horas de respuesta</div>
+      </div>
+      <div class="stat-item reveal" style="transition-delay:.3s">
+        <div class="stat-number" data-target="100" data-suffix="%">0</div>
+        <div class="stat-label" data-i18n="stat4">Atención personalizada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag"><i class="fa-solid fa-toolbox"></i> <span data-i18n="servicesTag">Nuestros servicios</span></div>
+      <h2 class="section-title" data-i18n="servicesTitle">Lo que hacemos <span class="text-brand">para ti</span></h2>
+      <p class="section-sub" data-i18n="servicesSub">Ofrecemos una amplia variedad de soluciones para tu hogar o negocio, adaptadas a tus necesidades y presupuesto.</p>
+    </div>
+    <div class="services-grid" id="services-grid">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PROCESS
+════════════════════════════════════════════ -->
+<section id="process">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:64px">
+      <div class="section-tag"><i class="fa-solid fa-list-check"></i> <span data-i18n="processTag">Cómo trabajamos</span></div>
+      <h2 class="section-title" data-i18n="processTitle">Nuestro <span class="text-brand">proceso</span></h2>
+    </div>
+    <div class="process-steps" id="process-steps"><!-- Generated by JS --></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WHY US
+════════════════════════════════════════════ -->
+<section id="why-us">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="whyTag">¿Por qué elegirnos?</span></div>
+      <h2 class="section-title" data-i18n="whyTitle">Razones para <span class="text-brand">confiar</span> en nosotros</h2>
+    </div>
+    <div class="why-grid" id="why-grid"><!-- Generated by JS --></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     QUOTE / FORM
+════════════════════════════════════════════ -->
+<section id="quote">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:56px">
+      <div class="section-tag"><i class="fa-solid fa-file-signature"></i> <span data-i18n="quoteTag">Cotización personalizada</span></div>
+      <h2 class="section-title" data-i18n="quoteTitle">Solicita tu <span class="text-brand">cotización</span></h2>
+      <p class="section-sub" style="margin:0 auto" data-i18n="quoteSub">Completa el formulario y nos pondremos en contacto dentro de 24 horas laborables.</p>
+    </div>
+    <div class="quote-layout">
+      <div class="quote-info-card reveal-left">
+        <h3 data-i18n="quoteCardTitle">¿Por qué cotizar con nosotros?</h3>
+        <p data-i18n="quoteCardSub">Cada cotización es gratuita, personalizada y no tiene compromiso. El costo depende de las medidas, materiales, ubicación, tipo de servicio y complejidad del proyecto.</p>
+        <div class="quote-features">
+          <div class="quote-feature">
+            <span class="quote-feature-icon">✅</span>
+            <span data-i18n="qf1">Cotización personalizada sin costo</span>
+          </div>
+          <div class="quote-feature">
+            <span class="quote-feature-icon">📍</span>
+            <span data-i18n="qf2">Servicio en toda Puerto Rico</span>
+          </div>
+          <div class="quote-feature">
+            <span class="quote-feature-icon">⏱</span>
+            <span data-i18n="qf3">Respuesta en ~24 horas laborables</span>
+          </div>
+          <div class="quote-feature">
+            <span class="quote-feature-icon">🛠</span>
+            <span data-i18n="qf4">Evaluación según medidas y fotos</span>
+          </div>
+          <div class="quote-feature">
+            <span class="quote-feature-icon">💬</span>
+            <span data-i18n="qf5">Atención personalizada</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal-right">
+        <div class="form-success" id="form-success">
+          <i class="fa-solid fa-circle-check" style="font-size:1.4rem;color:#4ade80"></i>
+          <div>
+            <strong data-i18n="formSuccessTitle">¡Solicitud enviada!</strong><br/>
+            <span data-i18n="formSuccessSub">Te contactaremos dentro de 24 horas laborables.</span>
+          </div>
+        </div>
+        <form id="quote-form" novalidate>
+          <div class="form-progress-wrap">
+            <div class="form-progress-head">
+              <span>Progreso del formulario</span>
+              <strong id="form-progress-text">0%</strong>
+            </div>
+            <div class="form-progress-bar">
+              <span id="form-progress-fill"></span>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="f-name"><span data-i18n="fName">Nombre completo</span><span class="req">*</span></label>
+              <input class="form-input" id="f-name" type="text" placeholder="Juan Pérez" required/>
+              <span class="form-error" data-i18n="fNameErr">Por favor ingresa tu nombre</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-phone"><span data-i18n="fPhone">Teléfono</span><span class="req">*</span></label>
+              <input class="form-input" id="f-phone" type="tel" placeholder="787-000-0000" required/>
+              <span class="form-error" data-i18n="fPhoneErr">Por favor ingresa tu teléfono</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-email"><span data-i18n="fEmail">Correo electrónico</span></label>
+              <input class="form-input" id="f-email" type="email" placeholder="tucorreo@email.com"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-town"><span data-i18n="fTown">Pueblo</span><span class="req">*</span></label>
+              <select class="form-select" id="f-town" required>
+                <option value="" data-i18n="fTownPlaceholder">Selecciona tu pueblo</option>
+                <option>Adjuntas</option><option>Aguada</option><option>Aguadilla</option>
+                <option>Aguas Buenas</option><option>Aibonito</option><option>Añasco</option>
+                <option>Arecibo</option><option>Arroyo</option><option>Barceloneta</option>
+                <option>Barranquitas</option><option>Bayamón</option><option>Cabo Rojo</option>
+                <option>Caguas</option><option>Camuy</option><option>Canóvanas</option>
+                <option>Carolina</option><option>Cataño</option><option>Cayey</option>
+                <option>Ceiba</option><option>Ciales</option><option>Cidra</option>
+                <option>Coamo</option><option>Comerío</option><option>Corozal</option>
+                <option>Culebra</option><option>Dorado</option><option>Fajardo</option>
+                <option>Florida</option><option>Guánica</option><option>Guayama</option>
+                <option>Guayanilla</option><option>Guaynabo</option><option>Gurabo</option>
+                <option>Hatillo</option><option>Hormigueros</option><option>Humacao</option>
+                <option>Isabela</option><option>Jayuya</option><option>Juana Díaz</option>
+                <option>Juncos</option><option>Lajas</option><option>Lares</option>
+                <option>Las Marías</option><option>Las Piedras</option><option>Loíza</option>
+                <option>Luquillo</option><option>Manatí</option><option>Maricao</option>
+                <option>Maunabo</option><option>Mayagüez</option><option>Moca</option>
+                <option>Morovis</option><option>Naguabo</option><option>Naranjito</option>
+                <option>Orocovis</option><option>Patillas</option><option>Peñuelas</option>
+                <option>Ponce</option><option>Quebradillas</option><option>Rincón</option>
+                <option>Río Grande</option><option>Sabana Grande</option><option>Salinas</option>
+                <option>San Germán</option><option>San Juan</option><option>San Lorenzo</option>
+                <option>San Sebastián</option><option>Santa Isabel</option><option>Toa Alta</option>
+                <option>Toa Baja</option><option>Trujillo Alto</option><option>Utuado</option>
+                <option>Vega Alta</option><option>Vega Baja</option><option>Vieques</option>
+                <option>Villalba</option><option>Yabucoa</option><option>Yauco</option>
+              </select>
+              <span class="form-error" data-i18n="fTownErr">Por favor selecciona tu pueblo</span>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="f-address"><span data-i18n="fAddress">Dirección o área aproximada</span></label>
+              <input class="form-input" id="f-address" type="text" placeholder="Urb. Ejemplo, Calle 1"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-service"><span data-i18n="fService">Servicio que necesita</span><span class="req">*</span></label>
+              <select class="form-select" id="f-service" required>
+                <option value="" data-i18n="fServicePlaceholder">Selecciona un servicio</option>
+                <option data-i18n="svc1">Ensamblaje de muebles</option>
+                <option data-i18n="svc2">Mejoras del hogar</option>
+                <option data-i18n="svc3">Instalación de lámparas</option>
+                <option data-i18n="svc4">Instalación de wall panel</option>
+                <option data-i18n="svc5">Instalaciones generales</option>
+                <option data-i18n="svc6">Gypsum board</option>
+                <option data-i18n="svc7">Fascias</option>
+                <option data-i18n="svc8">Instalación de pisos en vinil</option>
+              </select>
+              <span class="form-error" data-i18n="fServiceErr">Por favor selecciona un servicio</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-measures"><span data-i18n="fMeasures">Medidas aproximadas</span></label>
+              <input class="form-input" id="f-measures" type="text" placeholder="ej. 10x12 pies"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-date"><span data-i18n="fDate">Fecha deseada</span></label>
+              <input class="form-input" id="f-date" type="date"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-contact-method"><span data-i18n="fContactMethod">Método preferido de contacto</span></label>
+              <select class="form-select" id="f-contact-method">
+                <option value="whatsapp">WhatsApp</option>
+                <option value="llamada" data-i18n="fContactCall">Llamada</option>
+                <option value="email" data-i18n="fContactEmail">Correo electrónico</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="f-desc"><span data-i18n="fDesc">Descripción del trabajo</span><span class="req">*</span></label>
+              <textarea class="form-textarea" id="f-desc" rows="4" placeholder="Describe brevemente el trabajo que necesitas..." required></textarea>
+              <span class="form-error" data-i18n="fDescErr">Por favor describe el trabajo</span>
+            </div>
+            <div class="form-group full">
+              <label class="form-label"><span data-i18n="fImages">Imágenes del área o proyecto</span></label>
+              <label class="file-drop" id="file-drop">
+                <input type="file" id="f-images" accept="image/*" multiple/>
+                <div class="file-drop-icon">📷</div>
+                <p data-i18n="fImagesDrop">Arrastra imágenes aquí o haz clic para seleccionar</p>
+                <span data-i18n="fImagesNote">JPG, PNG, HEIC · Máximo 5 imágenes</span>
+              </label>
+              <div id="file-preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+            </div>
+          </div>
+          <div style="margin-top:24px">
+            <button type="submit" class="btn btn-primary" id="form-submit-btn" style="width:100%;justify-content:center;padding:16px">
+              <i class="fa-solid fa-paper-plane" id="submit-icon"></i>
+              <span id="submit-text" data-i18n="formSubmit">Enviar solicitud</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════ -->
+<section id="materials-guide">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:56px">
+      <div class="section-tag"><i class="fa-solid fa-store"></i> <span>Guía de materiales</span></div>
+      <h2 class="section-title">Consulta referencias de <span class="text-brand">precios y materiales</span></h2>
+      <p class="section-sub" style="margin:0 auto">Accede rápido a Home Depot e IKEA para comparar paneles, pisos, lámparas y muebles antes de solicitar tu servicio.</p>
+    </div>
+    <div class="materials-grid reveal">
+      <a class="material-card" href="https://www.homedepot.com/s/wall%20panels" target="_blank" rel="noopener noreferrer">
+        <div class="material-badge">Home Depot</div>
+        <h3>Wall Panels</h3>
+        <p>Paneles decorativos, revestimientos y opciones para acentos de pared.</p>
+      </a>
+      <a class="material-card" href="https://www.homedepot.com/s/vinyl%20flooring" target="_blank" rel="noopener noreferrer">
+        <div class="material-badge">Home Depot</div>
+        <h3>Pisos en vinil</h3>
+        <p>Consulta estilos, materiales y rangos de precio para pisos resistentes.</p>
+      </a>
+      <a class="material-card" href="https://www.homedepot.com/s/light%20fixtures" target="_blank" rel="noopener noreferrer">
+        <div class="material-badge">Home Depot</div>
+        <h3>Lámparas</h3>
+        <p>Explora luminarias y accesorios que luego podemos instalar en tu proyecto.</p>
+      </a>
+      <a class="material-card" href="https://www.ikea.com/us/en/search/?q=wall%20panel" target="_blank" rel="noopener noreferrer">
+        <div class="material-badge">IKEA</div>
+        <h3>Paneles y soluciones</h3>
+        <p>Busca ideas modulares y soluciones visuales para mejorar tus espacios.</p>
+      </a>
+      <a class="material-card" href="https://www.ikea.com/us/en/search/?q=wardrobe" target="_blank" rel="noopener noreferrer">
+        <div class="material-badge">IKEA</div>
+        <h3>Muebles para ensamblar</h3>
+        <p>Revisa muebles populares que suelen requerir ensamblaje profesional.</p>
+      </a>
+      <a class="material-card" href="https://www.ikea.com/us/en/search/?q=lighting" target="_blank" rel="noopener noreferrer">
+        <div class="material-badge">IKEA</div>
+        <h3>Lighting</h3>
+        <p>Consulta lámparas y referencias visuales para proyectos residenciales.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="reveal-left">
+        <div class="section-tag"><i class="fa-solid fa-building"></i> <span data-i18n="aboutTag">Sobre nosotros</span></div>
+        <h2 class="section-title" data-i18n="aboutTitle">Empresa <span class="text-brand">profesional</span> a tu servicio</h2>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:16px" data-i18n="aboutP1">
+          SIEI Ensamblaje nace con el propósito de ofrecer soluciones confiables, organizadas y profesionales para hogares y negocios en Puerto Rico. Nos especializamos en ensamblaje, instalaciones y mejoras del hogar, adaptándonos a las necesidades de cada cliente y cada espacio.
+        </p>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:36px" data-i18n="aboutP2">
+          Desde Barranquitas, brindamos servicio a toda la isla, trabajando con compromiso, puntualidad y atención al detalle.
+        </p>
+        <div class="about-values" id="about-values"><!-- Generated by JS --></div>
+      </div>
+      <div class="reveal-right">
+        <div class="video-container">
+          <video controls poster="assets/video-poster.jpg" id="about-video" style="display:none">
+            <source src="assets/video-placeholder.mp4" type="video/mp4"/>
+            <span data-i18n="videoNotSupported">Tu navegador no soporta video.</span>
+          </video>
+          <div class="video-placeholder" id="video-placeholder">
+            <div class="video-play-btn" id="video-play-btn">▶</div>
+            <p data-i18n="videoPlaceholder">Video de la empresa próximamente</p>
+            <span style="font-size:0.75rem;color:var(--text-muted)" data-i18n="videoNote">Coloca tu video en assets/video-placeholder.mp4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     AVAILABILITY
+════════════════════════════════════════════ -->
+<section id="availability">
+  <div class="container">
+    <div class="avail-card reveal">
+      <div>
+        <div class="avail-badge"><div class="avail-dot"></div> <span data-i18n="availBadge">Disponible lunes a viernes</span></div>
+        <h2 class="section-title" data-i18n="availTitle">Nuestra <span class="text-brand">disponibilidad</span></h2>
+        <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:16px" data-i18n="availP1">
+          Atendemos solicitudes de lunes a viernes y respondemos dentro de un periodo aproximado de 24 horas laborables.
+        </p>
+        <p style="color:var(--text-secondary);line-height:1.7;font-size:0.9rem" data-i18n="availP2">
+          Cada solicitud se revisa cuidadosamente para preparar una cotización personalizada según medidas, materiales, ubicación y complejidad del trabajo.
+        </p>
+      </div>
+      <div>
+        <div class="avail-days">
+          <div class="day-badge open" data-i18n="dayMon">Lunes</div>
+          <div class="day-badge open" data-i18n="dayTue">Martes</div>
+          <div class="day-badge open" data-i18n="dayWed">Miércoles</div>
+          <div class="day-badge open" data-i18n="dayThu">Jueves</div>
+          <div class="day-badge open" data-i18n="dayFri">Viernes</div>
+          <div class="day-badge open" data-i18n="daySat">Sábado</div>
+          <div class="day-badge closed" data-i18n="daySun">Domingo</div>
+        </div>
+        <p style="margin-top:16px;font-size:0.8rem;color:var(--text-muted)" data-i18n="availNote">* Domingo permanecemos cerrados. Solicitudes recibidas fuera de horario se atienden al siguiente día laborable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MAP
+════════════════════════════════════════════ -->
+<section id="map-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:48px">
+      <div class="section-tag"><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="mapTag">Área de servicio</span></div>
+      <h2 class="section-title" data-i18n="mapTitle">Servicio en <span class="text-brand">toda la isla</span></h2>
+      <p class="section-sub" style="margin:0 auto" data-i18n="mapSub">Estamos basados en Barranquitas, pero brindamos servicio a los 78 pueblos de Puerto Rico.</p>
+    </div>
+    <div id="map"></div>
+    <p class="map-note" data-i18n="mapNote">📍 Barranquitas, Puerto Rico · Servicio disponible en los 78 pueblos de Puerto Rico</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════ -->
+<div class="container" style="margin-top:-72px">
+  <div class="town-explorer reveal">
+    <div class="town-explorer-head">
+      <div>
+        <h3>Explora tu pueblo</h3>
+        <p>Toca un pueblo para ver disponibilidad, tiempo estimado y servicios comunes en esa zona.</p>
+      </div>
+      <label class="town-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="town-search" type="search" placeholder="Buscar pueblo..."/>
+      </label>
+    </div>
+    <div class="town-explorer-layout">
+      <div class="town-list" id="town-list"></div>
+      <div class="town-detail-card" id="town-detail-card">
+        <div class="town-detail-empty">
+          <div class="town-detail-icon"><i class="fa-solid fa-map-pin"></i></div>
+          <h4>Selecciona un pueblo</h4>
+          <p>Verás una vista rápida con la ruta estimada desde Barranquitas y los trabajos más comunes que puedes solicitar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="testimonials">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:56px">
+      <div class="section-tag"><i class="fa-solid fa-star"></i> <span data-i18n="testimonialsTag">Testimonios</span></div>
+      <h2 class="section-title" data-i18n="testimonialsTitle">Lo que dicen nuestros <span class="text-brand">clientes</span></h2>
+    </div>
+    <div class="testimonials-grid" id="testimonials-grid"><!-- Generated by JS --></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GALLERY
+════════════════════════════════════════════ -->
+<section id="gallery">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:56px">
+      <div class="section-tag"><i class="fa-solid fa-images"></i> <span data-i18n="galleryTag">Galería</span></div>
+      <h2 class="section-title" data-i18n="galleryTitle">Nuestros <span class="text-brand">proyectos</span></h2>
+      <p class="section-sub" style="margin:0 auto" data-i18n="gallerySub">Ejemplos editables — reemplaza con fotos de tus proyectos reales.</p>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"><!-- Generated by JS --></div>
+  </div>
+</section>
+
+<!-- Gallery Modal -->
+<div id="gallery-modal">
+  <div class="modal-content">
+    <button class="modal-close" id="modal-close">✕</button>
+    <img id="modal-img" src="" alt=""/>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="reveal-left">
+        <div class="section-tag"><i class="fa-solid fa-circle-question"></i> <span data-i18n="faqTag">FAQ</span></div>
+        <h2 class="section-title" data-i18n="faqTitle">Preguntas <span class="text-brand">frecuentes</span></h2>
+        <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:28px" data-i18n="faqSub">¿Tienes dudas? Aquí respondemos las más comunes.</p>
+        <a href="#" class="btn btn-outline" id="faq-wa-btn">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span data-i18n="faqWa">Pregúntanos por WhatsApp</span>
+        </a>
+      </div>
+      <div class="faq-list reveal-right" id="faq-list"><!-- Generated by JS --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-tag"><i class="fa-solid fa-envelope"></i> <span data-i18n="contactTag">Contacto</span></div>
+      <h2 class="section-title" data-i18n="contactTitle">¿Listo para <span class="text-brand">comenzar</span>?</h2>
+      <p class="section-sub" style="margin:0 auto" data-i18n="contactSub">Contáctanos por el método que prefieras. Estamos listos para ayudarte.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <a href="#" class="contact-card" id="contact-wa">
+        <div class="contact-icon" style="background:rgba(37,211,102,0.1);border-color:rgba(37,211,102,0.3)"><i class="fa-brands fa-whatsapp" style="color:#25D366"></i></div>
+        <h4>WhatsApp</h4>
+        <p>787-216-4400</p>
+      </a>
+      <a href="https://www.instagram.com/sieiensamblaje?igsh=dTBuamN6N2lkamFq" target="_blank" rel="noopener noreferrer" class="contact-card">
+        <div class="contact-icon" style="background:rgba(225,48,108,0.1);border-color:rgba(225,48,108,0.3)"><i class="fa-brands fa-instagram" style="color:#E1306C"></i></div>
+        <h4>Instagram</h4>
+        <p>@sieiensamblaje</p>
+      </a>
+      <a href="https://www.facebook.com/share/1bLvMNenAQ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="contact-card">
+        <div class="contact-icon" style="background:rgba(24,119,242,0.1);border-color:rgba(24,119,242,0.3)"><i class="fa-brands fa-facebook" style="color:#1877F2"></i></div>
+        <h4>Facebook</h4>
+        <p>SIEI Ensamblaje</p>
+      </a>
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <h4 data-i18n="contactLocation">Ubicación</h4>
+        <p>Barranquitas, Puerto Rico</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+        <h4 data-i18n="contactHours">Disponibilidad</h4>
+        <p data-i18n="contactHoursVal">Lunes – Viernes<br/>Respuesta ~24 hrs</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon"><i class="fa-solid fa-map"></i></div>
+        <h4 data-i18n="contactService">Área de servicio</h4>
+        <p data-i18n="contactServiceVal">Toda la isla de Puerto Rico</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap">
+          <div class="footer-logo-box">
+            <img src="galeria/logosiei-sinfondo.png" alt="Logo SIEI Ensamblaje" onerror="this.style.display='none';this.parentNode.textContent='SI'"/>
+          </div>
+          <span class="footer-brand-name">SIEI Ensamblaje</span>
+        </div>
+        <p class="footer-desc" data-i18n="footerDesc">Soluciones profesionales en ensamblaje, instalaciones y mejoras del hogar en todo Puerto Rico. Basados en Barranquitas.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/sieiensamblaje?igsh=dTBuamN6N2lkamFq" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.facebook.com/share/1bLvMNenAQ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="social-link" id="footer-wa" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footerServices">Servicios</h5>
+        <ul>
+          <li><a href="#services" data-i18n="svc1">Ensamblaje de muebles</a></li>
+          <li><a href="#services" data-i18n="svc2">Mejoras del hogar</a></li>
+          <li><a href="#services" data-i18n="svc3">Instalación de lámparas</a></li>
+          <li><a href="#services" data-i18n="svc4">Instalación de wall panel</a></li>
+          <li><a href="#services" data-i18n="svc6">Gypsum board</a></li>
+          <li><a href="#services" data-i18n="svc7">Fascias</a></li>
+          <li><a href="#services" data-i18n="svc8">Pisos en vinil</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footerLinks">Navegación</h5>
+        <ul>
+          <li><a href="#hero" data-i18n="menuHome">Inicio</a></li>
+          <li><a href="#about" data-i18n="menuAbout">Sobre nosotros</a></li>
+          <li><a href="#quote" data-i18n="menuQuote">Cotización</a></li>
+          <li><a href="#faq" data-i18n="menuFaq">Preguntas frecuentes</a></li>
+          <li><a href="#contact" data-i18n="menuContact">Contacto</a></li>
+          <li><a href="admin.html" data-i18n="menuAdmin">Panel admin</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footerContact">Contacto</h5>
+        <ul>
+          <li><a href="#" id="footer-wa-2">📱 787-216-4400</a></li>
+          <li><a href="https://www.instagram.com/sieiensamblaje?igsh=dTBuamN6N2lkamFq" target="_blank" rel="noopener noreferrer">📸 @sieiensamblaje</a></li>
+          <li><span>📍 Barranquitas, PR</span></li>
+          <li><span data-i18n="footerHours">⏱ Lun–Vie · 24 hrs resp.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="footer-year"></span> SIEI Ensamblaje. <span data-i18n="footerRights">Todos los derechos reservados.</span></p>
+      <p><span data-i18n="footerMadeWith">Hecho con</span> ❤️ <span data-i18n="footerIn">en</span> Puerto Rico</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     FLOATING BUTTONS
+════════════════════════════════════════════ -->
+<div class="float-group">
+  <button class="float-btn float-chat" id="chat-toggle-btn" aria-label="Asistente virtual">
+    💬
+    <span class="tooltip" data-i18n="tooltipChat">Asistente virtual</span>
+  </button>
+  <a href="#" class="float-btn float-wa" id="float-wa-btn" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="tooltip">WhatsApp</span>
+  </a>
+</div>
+
+<button id="back-top" aria-label="Volver arriba">↑</button>
+
+<!-- ═══════════════════════════════════════════
+     CHATBOT
+════════════════════════════════════════════ -->
+<div id="chatbot-panel">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-header-info">
+      <h4 data-i18n="chatName">Asistente SIEI</h4>
+      <p data-i18n="chatStatus">En línea · Respuesta inmediata</p>
+    </div>
+    <button class="chat-close" id="chat-close-btn">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-input-wrap">
+    <textarea class="chat-input" id="chat-input" rows="1" placeholder="Escribe tu mensaje..." data-i18n-placeholder="chatPlaceholder"></textarea>
+    <button class="chat-send" id="chat-send-btn" aria-label="Enviar">➤</button>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SIEI Admin | Panel de administración</title>
+  <meta name="description" content="Panel administrativo local para SIEI Ensamblaje."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+  <div class="admin-shell">
+    <section class="login-screen" id="login-screen">
+      <div class="login-glow"></div>
+      <div class="login-card">
+        <div class="login-brand">
+          <img src="galeria/logosiei-sinfondo.png" alt="Logo SIEI Ensamblaje"/>
+          <div>
+            <p class="eyebrow">SIEI Ensamblaje</p>
+            <h1>Panel de administración</h1>
+          </div>
+        </div>
+        <p class="login-copy">Accede al panel para gestionar solicitudes, estadísticas, contenido y configuración de la página.</p>
+        <form id="login-form" class="login-form">
+          <label>
+            <span>Usuario</span>
+            <input id="login-user" name="username" type="text" autocomplete="username" placeholder="admin" required/>
+          </label>
+          <label>
+            <span>Contraseña</span>
+            <input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required/>
+          </label>
+          <label class="remember-row">
+            <input id="remember-session" type="checkbox"/>
+            <span>Mantener sesión activa en este dispositivo</span>
+          </label>
+          <button class="btn btn-primary" type="submit">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Iniciar sesión
+          </button>
+          <a class="btn btn-outline" href="index.html">
+            <i class="fa-solid fa-arrow-left"></i>
+            Regresar a la página
+          </a>
+          <p class="login-error" id="login-error"></p>
+          <p class="login-note">Acceso local de demostración. Usuario: <strong>admin</strong> · Contraseña: <strong>SIEI2026!</strong></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="admin-app hidden" id="admin-app">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <img src="galeria/logosiei-sinfondo.png" alt="Logo SIEI Ensamblaje"/>
+          <div>
+            <strong>SIEI Admin</strong>
+            <span>Control operativo</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-link active" data-section="dashboard">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-link" data-section="requests">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>Solicitudes</span>
+            <span class="nav-badge" id="nav-new-count">0</span>
+          </button>
+          <button class="nav-link" data-section="calendar">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Calendario</span>
+          </button>
+          <button class="nav-link" data-section="testimonials">
+            <i class="fa-solid fa-star"></i>
+            <span>Testimonios</span>
+          </button>
+          <button class="nav-link" data-section="gallery">
+            <i class="fa-solid fa-images"></i>
+            <span>Galería</span>
+          </button>
+          <button class="nav-link" data-section="services">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Servicios</span>
+          </button>
+          <button class="nav-link" data-section="faq">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>FAQ</span>
+          </button>
+          <button class="nav-link" data-section="settings">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Configuración</span>
+          </button>
+          <button class="nav-link" data-section="activity">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Actividad</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="btn btn-ghost" id="sidebar-close-session">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            Cerrar sesión
+          </button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn mobile-only" id="sidebar-toggle" aria-label="Abrir menú">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <div>
+              <p class="eyebrow">Administración</p>
+              <h2 id="section-title">Dashboard</h2>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-btn" id="mark-seen-btn" title="Marcar nuevas como vistas">
+              <i class="fa-solid fa-bell"></i>
+              <span class="nav-badge" id="topbar-new-count">0</span>
+            </button>
+            <button class="icon-btn" id="admin-lang-toggle" title="Cambiar idioma">ES</button>
+            <button class="icon-btn" id="admin-theme-toggle" title="Cambiar tema">
+              <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="btn btn-outline" id="topbar-logout">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+              Salir
+            </button>
+          </div>
+        </header>
+
+        <div class="content-area">
+          <section class="panel-section active" id="section-dashboard">
+            <div class="cards-grid" id="dashboard-cards"></div>
+
+            <div class="dashboard-grid">
+              <article class="panel-card">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">Rendimiento</p>
+                    <h3>Resumen de solicitudes</h3>
+                  </div>
+                  <button class="btn btn-ghost" id="download-month-report">
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                    Reporte mensual
+                  </button>
+                </div>
+                <div class="chart-list" id="dashboard-charts"></div>
+              </article>
+
+              <article class="panel-card">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">Pendientes</p>
+                    <h3>Alertas internas</h3>
+                  </div>
+                </div>
+                <div class="notification-list" id="dashboard-notifications"></div>
+              </article>
+            </div>
+
+            <div class="dashboard-grid bottom">
+              <article class="panel-card">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">Solicitudes recientes</p>
+                    <h3>Última actividad de clientes</h3>
+                  </div>
+                </div>
+                <div class="mini-table" id="recent-requests"></div>
+              </article>
+
+              <article class="panel-card">
+                <div class="card-head">
+                  <div>
+                    <p class="eyebrow">Actividad del panel</p>
+                    <h3>Historial más reciente</h3>
+                  </div>
+                </div>
+                <div class="activity-feed" id="recent-activity"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel-section" id="section-requests">
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <p class="eyebrow">Gestión completa</p>
+                  <h3>Solicitudes de cotización</h3>
+                </div>
+                <div class="action-row wrap">
+                  <button class="btn btn-outline" id="export-csv-btn"><i class="fa-solid fa-file-csv"></i> CSV</button>
+                  <button class="btn btn-outline" id="export-excel-btn"><i class="fa-solid fa-file-excel"></i> Excel</button>
+                  <button class="btn btn-outline" id="toggle-archived-btn"><i class="fa-solid fa-box-archive"></i> Archivadas</button>
+                </div>
+              </div>
+
+              <div class="filters-grid">
+                <label class="field wide">
+                  <span>Buscar</span>
+                  <input id="request-search" type="search" placeholder="Nombre, teléfono, email, pueblo o servicio"/>
+                </label>
+                <label class="field">
+                  <span>Estado</span>
+                  <select id="filter-status"></select>
+                </label>
+                <label class="field">
+                  <span>Pueblo</span>
+                  <select id="filter-town"></select>
+                </label>
+                <label class="field">
+                  <span>Servicio</span>
+                  <select id="filter-service"></select>
+                </label>
+                <label class="field">
+                  <span>Fecha</span>
+                  <input id="filter-date" type="date"/>
+                </label>
+                <label class="field">
+                  <span>Contacto</span>
+                  <select id="filter-contact"></select>
+                </label>
+                <label class="field">
+                  <span>Prioridad</span>
+                  <select id="filter-priority"></select>
+                </label>
+                <label class="field">
+                  <span>Ordenar por</span>
+                  <select id="request-sort"></select>
+                </label>
+              </div>
+
+              <div class="quick-filter-row" id="quick-filters"></div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Cliente</th>
+                      <th>Contacto</th>
+                      <th>Pueblo</th>
+                      <th>Servicio</th>
+                      <th>Estado</th>
+                      <th>Prioridad</th>
+                      <th>Fecha</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="requests-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-section" id="section-calendar">
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <p class="eyebrow">Planificación</p>
+                  <h3>Calendario interno</h3>
+                </div>
+                <div class="action-row">
+                  <label class="field inline-field">
+                    <span>Estado</span>
+                    <select id="calendar-status-filter"></select>
+                  </label>
+                  <button class="icon-btn" id="calendar-prev"><i class="fa-solid fa-chevron-left"></i></button>
+                  <div class="calendar-month" id="calendar-month-label"></div>
+                  <button class="icon-btn" id="calendar-next"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+              </div>
+              <div class="calendar-grid" id="calendar-grid"></div>
+            </div>
+          </section>
+
+          <section class="panel-section" id="section-testimonials">
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <p class="eyebrow">Contenido</p>
+                  <h3>Gestión de testimonios</h3>
+                </div>
+                <button class="btn btn-primary" id="add-testimonial-btn">
+                  <i class="fa-solid fa-plus"></i>
+                  Añadir testimonio
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Cliente</th>
+                      <th>Pueblo</th>
+                      <th>Servicio</th>
+                      <th>Estado</th>
+                      <th>Destacado</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="testimonials-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-section" id="section-gallery">
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <p class="eyebrow">Portafolio</p>
+                  <h3>Gestión de galería</h3>
+                </div>
+                <button class="btn btn-primary" id="add-gallery-btn">
+                  <i class="fa-solid fa-plus"></i>
+                  Añadir imagen
+                </button>
+              </div>
+              <div class="gallery-admin-grid" id="gallery-admin-grid"></div>
+            </div>
+          </section>
+
+          <section class="panel-section" id="section-services">
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <p class="eyebrow">Operación</p>
+                  <h3>Gestión de servicios</h3>
+                </div>
+                <button class="btn btn-primary" id="add-service-btn">
+                  <i class="fa-solid fa-plus"></i>
+                  Nuevo servicio
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Icono</th>
+                      <th>Servicio</th>
+                      <th>Descripción</th>
+                      <th>Visible</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="services-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-section" id="section-faq">
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <p class="eyebrow">Soporte</p>
+                  <h3>Preguntas frecuentes</h3>
+                </div>
+                <button class="btn btn-primary" id="add-faq-btn">
+                  <i class="fa-solid fa-plus"></i>
+                  Nueva pregunta
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Orden</th>
+                      <th>Pregunta</th>
+                      <th>Estado</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="faq-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-section" id="section-settings">
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <p class="eyebrow">Sitio web</p>
+                  <h3>Configuración general</h3>
+                </div>
+                <button class="btn btn-primary" id="save-settings-btn">
+                  <i class="fa-solid fa-floppy-disk"></i>
+                  Guardar cambios
+                </button>
+              </div>
+              <form class="settings-grid" id="settings-form">
+                <label class="field">
+                  <span>Logo principal</span>
+                  <input name="logoUrl" type="text" placeholder="galeria/logosiei-sinfondo.png"/>
+                </label>
+                <label class="field">
+                  <span>Video “Sobre nosotros”</span>
+                  <input name="videoUrl" type="text" placeholder="assets/video-placeholder.mp4"/>
+                </label>
+                <label class="field">
+                  <span>WhatsApp</span>
+                  <input name="whatsapp" type="text" placeholder="17872164400"/>
+                </label>
+                <label class="field">
+                  <span>Correo de contacto</span>
+                  <input name="contactEmail" type="email" placeholder="info@sieiensamblaje.com"/>
+                </label>
+                <label class="field">
+                  <span>Instagram</span>
+                  <input name="instagram" type="text" placeholder="https://instagram.com/..."/>
+                </label>
+                <label class="field">
+                  <span>Facebook</span>
+                  <input name="facebook" type="text" placeholder="https://facebook.com/..."/>
+                </label>
+                <label class="field wide">
+                  <span>Mensaje automático de WhatsApp</span>
+                  <textarea name="waMessage" rows="3"></textarea>
+                </label>
+                <label class="field">
+                  <span>Color principal</span>
+                  <input name="brandPrimary" type="color"/>
+                </label>
+                <label class="field">
+                  <span>Color secundario</span>
+                  <input name="brandSecondary" type="color"/>
+                </label>
+                <label class="field wide">
+                  <span>Texto principal del hero</span>
+                  <textarea name="heroTitleEs" rows="3"></textarea>
+                </label>
+                <label class="field wide">
+                  <span>Hero title in English</span>
+                  <textarea name="heroTitleEn" rows="3"></textarea>
+                </label>
+                <label class="switch-row"><input name="showTestimonials" type="checkbox"/> Mostrar sección de testimonios</label>
+                <label class="switch-row"><input name="showGallery" type="checkbox"/> Mostrar sección de galería</label>
+                <label class="switch-row"><input name="showFaq" type="checkbox"/> Mostrar sección de preguntas frecuentes</label>
+                <label class="switch-row"><input name="showMap" type="checkbox"/> Mostrar sección de mapa</label>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel-section" id="section-activity">
+            <div class="panel-card">
+              <div class="card-head">
+                <div>
+                  <p class="eyebrow">Auditoría</p>
+                  <h3>Historial de actividad</h3>
+                </div>
+                <button class="btn btn-outline" id="clear-activity-btn">
+                  <i class="fa-solid fa-trash-can"></i>
+                  Limpiar historial
+                </button>
+              </div>
+              <div class="activity-feed full" id="activity-log"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <div class="modal hidden" id="request-modal">
+    <div class="modal-dialog modal-large">
+      <button class="modal-close" data-close-modal="request-modal" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body" id="request-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="entity-modal">
+    <div class="modal-dialog">
+      <button class="modal-close" data-close-modal="entity-modal" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body" id="entity-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
